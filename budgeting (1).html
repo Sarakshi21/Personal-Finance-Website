@@ -1,0 +1,77 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>FinSavvy - Budgeting</title>
+    <link rel="stylesheet" href="Style.css">
+	<style>
+	.btn3{
+    color:white;
+	background-color:#1a56db;
+	}
+	</style>
+</head>
+<body>
+    <header class="container">
+        <div class="logo">
+            <img src="Logo2.png" alt="FinSavvy Logo">
+        </div>
+        <nav>
+            <a href="index.html">Home</a>
+            <a href="investment.html">Investment</a>
+            <a href="savings.html">Savings</a>
+            <a href="loans.html">Loans</a>
+            <a href="budgeting.html">Budgeting</a>
+            <a href="learn.html">Learn</a>
+        </nav>
+    </header>
+
+    <main class="container">
+        <h2>Budgeting</h2>
+        <div class="subsection">
+            <h3>What is Budgeting?</h3>
+            <p>Budgeting is the process of planning and controlling your income and expenses to ensure financial stability.</p>
+            <h4>Advantages:</h4>
+            <ul>
+                <li>Gives a clear picture of income vs spending.</li>
+                <li>Helps avoid overspending and debts.</li>
+                <li>Encourages saving and investments.</li>
+                <li>Improves financial decision-making.</li>
+            </ul>
+        </div>
+		
+		<!-- Budgeting Page Section -->
+        <section id="budgeting" class="section">
+            
+            <div class="subsection">
+                <h3>Monthly Tracker</h3>
+                <p>Set a spending goal and track your spending.</p>
+                <form id="budgetForm">
+                    <label for="monthlyGoal">Spending Goal (₹):</label>
+                    <input type="number" id="monthlyGoal" required>
+                    <label for="currentSpent">Amount Spent (₹):</label>
+                    <input type="number" id="currentSpent" required>
+                    <button type="submit" class="btn3">Update Spending</button>
+                </form>
+                <p id="budgetResult"></p>
+            </div>
+        </section>
+    </main>
+	<script>
+	// Budgeting Form
+        document.getElementById('budgetForm').addEventListener('submit', function(e) {
+            e.preventDefault();
+            const goal = parseFloat(document.getElementById('monthlyGoal').value);
+            const spent = parseFloat(document.getElementById('currentSpent').value);
+            let result = '';
+            if (spent > goal) {
+                result = `You are over budget by ₹${(spent - goal).toFixed(2)}.`;
+            } else {
+                result = `You are within budget with ₹${(goal - spent).toFixed(2)} remaining.`;
+            }
+            document.getElementById('budgetResult').textContent = result;
+        });
+</script>
+</body>
+</html>

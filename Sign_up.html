@@ -1,0 +1,143 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <title>Sign Up Page</title>
+  <style>
+    body {
+      font-family: Arial, sans-serif;
+      background-color: #f4f6f9;
+      margin: 0;
+    }
+
+    header {
+      background: #fff;
+      padding: 10px 20px;
+      box-shadow: 0 2px 4px rgba(0,0,0,0.1);
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+    }
+
+    .logo img {
+      height: 120px;
+    }
+
+    nav a {
+      margin-left: 15px;
+      text-decoration: none;
+      color: #1a56db;
+      font-weight: bold;
+    }
+
+    nav a:hover {
+      text-decoration: underline;
+    }
+
+    /* Center signup box */
+    .signup-box {
+      width: 340px;
+      background: #fff;
+      padding: 20px;
+      border-radius: 8px;
+      box-shadow: 0 4px 8px rgba(0,0,0,0.1);
+      text-align: center;
+      margin: 60px auto;
+    }
+
+    h2 {
+      color: #1a56db;
+      margin-bottom: 20px;
+    }
+
+    input {
+      width: 90%;
+      padding: 8px;
+      margin: 8px 0;
+      border: 1px solid #ccc;
+      border-radius: 5px;
+    }
+
+    input[type="radio"] {
+      width: auto;
+      margin-right: 5px;
+    }
+
+    .btn {
+      width: 95%;
+      padding: 10px;
+      background-color: #1a56db;
+      color: #fff;
+      border: none;
+      border-radius: 5px;
+      cursor: pointer;
+      margin-top: 10px;
+    }
+
+    .btn:hover {
+      background-color: #1442a0;
+    }
+
+    .login-link {
+      margin-top: 12px;
+      font-size: 14px;
+    }
+
+    .login-link a {
+      color: #1a56db;
+      text-decoration: none;
+    }
+
+    .login-link a:hover {
+      text-decoration: underline;
+    }
+
+    .radio-group {
+      margin: 10px 0;
+      text-align: left;
+    }
+
+    .radio-group label {
+      margin-right: 15px;
+    }
+  </style>
+</head>
+<body>
+  <header>
+    <div class="logo">
+      <a href="index.html"><img src="Logo2.png" alt="FinSavvy Logo"></a>
+    </div>
+    <nav>
+      <a href="index.html">Home</a>
+      <a href="investment.html">Investment</a>
+      <a href="savings.html">Savings</a>
+      <a href="loans.html">Loans</a>
+      <a href="budgeting.html">Budgeting</a>
+      <a href="learn.html">Learn</a>
+      <a href="login.html">Login</a>
+    </nav>
+  </header>
+
+  <div class="signup-box">
+    <h2>Create Account</h2>
+    <form>
+      <input type="text" placeholder="Full Name" required><br>
+      <input type="email" placeholder="Email" required><br>
+      <input type="text" placeholder="Username" required><br>
+      <input type="password" placeholder="Password" required><br>
+      <input type="password" placeholder="Confirm Password" required><br>
+
+      <div class="radio-group">
+        <label><input type="radio" name="nation"> Indian</label>
+        <label><input type="radio" name="nation"> Other</label>
+      </div>
+
+      <input type="submit" value="Sign Up" class="btn">
+    </form>
+
+    <div class="login-link">
+      Already have an account? <a href="login.html">Login</a>
+    </div>
+  </div>
+</body>
+</html>

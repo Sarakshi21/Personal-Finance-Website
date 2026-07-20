@@ -1,0 +1,89 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>FinSavvy - Savings</title>
+    <link rel="stylesheet" href="Style.css">
+	<style>
+	.btn{
+    color:white;
+	background-color:#1a56db;
+	}
+	</style>
+</head>
+<body>
+    <header class="container">
+        <div class="logo">
+            <img src="Logo2.png" alt="FinSavvy Logo">
+        </div>
+        <nav>
+            <a href="index.html">Home</a>
+            <a href="investment.html">Investment</a>
+            <a href="savings.html">Savings</a>
+            <a href="loans.html">Loans</a>
+            <a href="budgeting.html">Budgeting</a>
+            <a href="learn.html">Learn</a>
+        </nav>
+    </header>
+
+    <main class="container">
+        <h2>Savings</h2>
+        <div class="subsection">
+            <h3>Why Save?</h3>
+            <p>Savings is setting aside money for future needs instead of spending it immediately. It is the foundation of good financial health.</p>
+            <h4>Advantages:</h4>
+            <ul>
+                <li>Provides financial security in emergencies.</li>
+                <li>Helps achieve short-term and long-term goals.</li>
+                <li>Reduces dependency on loans.</li>
+                <li>Encourages discipline in spending habits.</li>
+            </ul>
+        </div>
+		<div class="subsection">
+        <h3>Goal Tracker</h3>
+        <p>Set a savings goal and track your progress.</p>
+        <form id="savingsForm">
+            <label for="goalAmount">Goal Amount (₹):</label>
+            <input type="number" id="goalAmount" required>
+            <label for="currentAmount">Saved Amount (₹):</label>
+            <input type="number" id="currentAmount" required>
+            <button type="submit" class="btn">Track Progress</button>
+        </form>
+        <p id="savingsResult"></p>
+    </div>
+
+    <div class="subsection">
+        <h3>Tips to Save</h3>
+        <ul>
+            <li>Create a budget.</li>
+            <li>Automate your savings.</li>
+            <li>Avoid unnecessary spending.</li>
+        </ul>
+    </div>
+    </main>
+	<script>
+        document.getElementById('savingsForm').addEventListener('submit', function(e) {
+            e.preventDefault();
+
+            const goalAmount = parseFloat(document.getElementById('goalAmount').value);
+        const currentAmount = parseFloat(document.getElementById('currentAmount').value);
+        const savingsResult = document.getElementById('savingsResult');
+
+           
+
+            if (isNaN(goalAmount) || isNaN(currentAmount) || goalAmount <= 0) {
+                savingsResult.textContent = 'Please enter valid numbers.';
+                return;
+            }
+
+            if (currentAmount >= goalAmount) {
+                savingsResult.textContent = 'Congratulations! You have reached your savings goal.';
+            } else {
+                const remaining = goalAmount - currentAmount;
+                savingsResult.textContent = `You need to save ₹${remaining.toFixed(2)} more.`;
+            }
+        });
+    </script>
+</body>
+</html>
